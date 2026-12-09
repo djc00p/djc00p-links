@@ -10,9 +10,12 @@
       "label": "Books",
       "links": [
         {
-          "label": "Stay Sovereign: Run Your Own AI. Own Your Own AI.",
-          "url": "https://example.com/stay-sovereign",
-          "note": "Replace with the real link when the book page is live."
+          "label": "Stay Sovereign — Amazon",
+          "url": "https://www.amazon.com/Stay-Sovereign-Run-Your-Mind-ebook/dp/B0HNVN99LM"
+        },
+        {
+          "label": "Stay Sovereign — Barnes & Noble",
+          "url": "https://www.barnesandnoble.com/w/stay-sovereign-deonte-cooper/1151743415?ean=9798982219817"
         }
       ]
     },
