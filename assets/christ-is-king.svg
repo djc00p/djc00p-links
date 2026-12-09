@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
   <title id="title">CHRIST IS KING</title>
   <desc id="desc">A royal lockup: a gold crown above the words "CHRIST IS KING" set in Cinzel, with a subtle gold-foil shimmer animation over the text and a deep red cross accent inside the crown.</desc>
 
@@ -39,12 +39,12 @@
     <!-- The shimmer is masked to the text silhouette so only the letters catch the light. -->
     <mask id="textMask">
       <!-- White = visible. The text fills this mask; the shimmer band slides across it. -->
-      <rect x="0" y="0" width="800" height="360" fill="black"/>
-      <text x="400" y="270"
+      <rect x="0" y="0" width="900" height="360" fill="black"/>
+      <text x="450" y="270"
             font-family="Cinzel, 'Trajan Pro', 'Times New Roman', serif"
-            font-size="86"
+            font-size="78"
             font-weight="700"
-            letter-spacing="14"
+            letter-spacing="12"
             text-anchor="middle"
             fill="white">CHRIST IS KING</text>
     </mask>
@@ -89,7 +89,7 @@
   </defs>
 
   <!-- Pure black background. -->
-  <rect x="0" y="0" width="800" height="360" fill="#000000"/>
+  <rect x="0" y="0" width="900" height="360" fill="#000000"/>
 
   <!-- Subtle radial vignette — a deep-red glow centered behind the crown.
        Stays low-opacity so the gold still reads as the focal point. -->
@@ -97,24 +97,27 @@
     <stop offset="0%" stop-color="#3A0008" stop-opacity="0.55"/>
     <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
   </radialGradient>
-  <rect x="0" y="0" width="800" height="360" fill="url(#bgGlow)"/>
+  <rect x="0" y="0" width="900" height="360" fill="url(#bgGlow)"/>
 
-  <!-- Crown — sits centered above the text. -->
-  <use href="#crownShape"/>
+  <!-- Crown — sits centered above the text. Shifted +50 in x to stay centered
+       in the 900-wide viewBox. -->
+  <g transform="translate(50, 0)">
+    <use href="#crownShape"/>
+  </g>
 
   <!-- Cross accent on the center fleuron — a small ruby cross rising above it.
        This is the "IS" between CHRIST and KING, made literal. -->
-  <g transform="translate(400, 32)">
+  <g transform="translate(450, 32)">
     <rect x="-3" y="-22" width="6" height="30" fill="url(#rubyRed)" stroke="#3A0008" stroke-width="1"/>
     <rect x="-10" y="-12" width="20" height="6" fill="url(#rubyRed)" stroke="#3A0008" stroke-width="1"/>
   </g>
 
   <!-- The text itself — gold foil with soft drop shadow. -->
-  <text x="400" y="270"
+  <text x="450" y="270"
         font-family="Cinzel, 'Trajan Pro', 'Times New Roman', serif"
-        font-size="86"
+        font-size="78"
         font-weight="700"
-        letter-spacing="14"
+        letter-spacing="12"
         text-anchor="middle"
         fill="url(#goldFoil)"
         filter="url(#softShadow)">CHRIST IS KING</text>
@@ -125,9 +128,9 @@
        SMIL so it works as a static SVG (no JS, no CSS keyframes needed for inline
        display). 6-second cycle, gentle pace. -->
   <g mask="url(#textMask)">
-    <rect x="-800" y="170" width="800" height="120" fill="url(#shimmerBand)">
+    <rect x="-900" y="170" width="900" height="120" fill="url(#shimmerBand)">
       <animate attributeName="x"
-               from="-800" to="800"
+               from="-900" to="900"
                dur="6s"
                repeatCount="indefinite"/>
     </rect>
