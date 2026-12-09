@@ -15,10 +15,10 @@ services:
         value: public, max-age=31536000, immutable
       - path: /index.html
         name: Cache-Control
-        value: public, max-age=300
+        value: public, max-age=0, s-maxage=60
       - path: /links.json
         name: Cache-Control
-        value: public, max-age=300
+        value: public, max-age=0, s-maxage=60
     routes:
       # Pretty URLs: /<slug> -> /<slug>.html if that file exists.
       - type: rewrite
