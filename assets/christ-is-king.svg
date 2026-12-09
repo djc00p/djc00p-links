@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">CHRIST IS KING</title>
+  <desc id="desc">A royal lockup: a gold crown above the words "CHRIST IS KING" set in Cinzel, with a subtle gold-foil shimmer animation over the text and a deep red cross accent inside the crown.</desc>
+
+  <defs>
+    <!-- Gold foil gradient — warm gold with a deep red shadow on the right side. -->
+    <linearGradient id="goldFoil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"  stop-color="#7A5A00"/>
+      <stop offset="20%" stop-color="#C9961B"/>
+      <stop offset="45%" stop-color="#FFE27A"/>
+      <stop offset="55%" stop-color="#FFD700"/>
+      <stop offset="80%" stop-color="#B8860B"/>
+      <stop offset="100%" stop-color="#7A5A00"/>
+    </linearGradient>
+
+    <!-- Darker gold for the crown body so it reads as solid metal, not text. -->
+    <linearGradient id="goldCrown" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"  stop-color="#FFD700"/>
+      <stop offset="50%" stop-color="#C9961B"/>
+      <stop offset="100%" stop-color="#7A5A00"/>
+    </linearGradient>
+
+    <!-- Red accent — ruby red for the cross and the band's jewels. -->
+    <linearGradient id="rubyRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"  stop-color="#C8102E"/>
+      <stop offset="100%" stop-color="#7A0010"/>
+    </linearGradient>
+
+    <!-- Shimmer overlay — a moving white-to-transparent highlight band that travels left-to-right across the text. -->
+    <linearGradient id="shimmerBand" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"  stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- The shimmer is masked to the text silhouette so only the letters catch the light. -->
+    <mask id="textMask">
+      <!-- White = visible. The text fills this mask; the shimmer band slides across it. -->
+      <rect x="0" y="0" width="800" height="360" fill="black"/>
+      <text x="400" y="270"
+            font-family="Cinzel, 'Trajan Pro', 'Times New Roman', serif"
+            font-size="86"
+            font-weight="700"
+            letter-spacing="14"
+            text-anchor="middle"
+            fill="white">CHRIST IS KING</text>
+    </mask>
+
+    <!-- Soft drop shadow filter for the text — gives it depth without a heavy outline. -->
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="0" dy="3" result="offsetblur"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.6"/></feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- The crown path is reused, defined once for cleanliness. -->
+    <g id="crownShape">
+      <!-- Crown band (the bottom rim). -->
+      <rect x="265" y="120" width="270" height="34" rx="4" fill="url(#goldCrown)" stroke="#5A4400" stroke-width="1.5"/>
+      <!-- Band jewels — three rubies inset into the band. -->
+      <circle cx="310" cy="137" r="6" fill="url(#rubyRed)" stroke="#3A0008" stroke-width="1"/>
+      <circle cx="400" cy="137" r="7" fill="url(#rubyRed)" stroke="#3A0008" stroke-width="1"/>
+      <circle cx="490" cy="137" r="6" fill="url(#rubyRed)" stroke="#3A0008" stroke-width="1"/>
+
+      <!-- Five-point crown silhouette: three fleurons and two round peaks. -->
+      <!-- Left round peak. -->
+      <circle cx="295" cy="92" r="18" fill="url(#goldCrown)" stroke="#5A4400" stroke-width="1.5"/>
+      <!-- Left fleuron (tall ornamental point). -->
+      <path d="M 340 118 L 320 60 Q 340 50 360 60 L 340 118 Z"
+            fill="url(#goldCrown)" stroke="#5A4400" stroke-width="1.5"/>
+      <circle cx="340" cy="58" r="6" fill="url(#rubyRed)" stroke="#3A0008" stroke-width="1"/>
+      <!-- Center fleuron — tallest, holds the cross. -->
+      <path d="M 400 118 L 378 28 Q 400 18 422 28 L 400 118 Z"
+            fill="url(#goldCrown)" stroke="#5A4400" stroke-width="1.5"/>
+      <!-- Right fleuron. -->
+      <path d="M 460 118 L 440 60 Q 460 50 480 60 L 460 118 Z"
+            fill="url(#goldCrown)" stroke="#5A4400" stroke-width="1.5"/>
+      <circle cx="460" cy="58" r="6" fill="url(#rubyRed)" stroke="#3A0008" stroke-width="1"/>
+      <!-- Right round peak. -->
+      <circle cx="505" cy="92" r="18" fill="url(#goldCrown)" stroke="#5A4400" stroke-width="1.5"/>
+    </g>
+  </defs>
+
+  <!-- Pure black background. -->
+  <rect x="0" y="0" width="800" height="360" fill="#000000"/>
+
+  <!-- Subtle radial vignette — a deep-red glow centered behind the crown.
+       Stays low-opacity so the gold still reads as the focal point. -->
+  <radialGradient id="bgGlow" cx="50%" cy="40%" r="55%">
+    <stop offset="0%" stop-color="#3A0008" stop-opacity="0.55"/>
+    <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+  </radialGradient>
+  <rect x="0" y="0" width="800" height="360" fill="url(#bgGlow)"/>
+
+  <!-- Crown — sits centered above the text. -->
+  <use href="#crownShape"/>
+
+  <!-- Cross accent on the center fleuron — a small ruby cross rising above it.
+       This is the "IS" between CHRIST and KING, made literal. -->
+  <g transform="translate(400, 32)">
+    <rect x="-3" y="-22" width="6" height="30" fill="url(#rubyRed)" stroke="#3A0008" stroke-width="1"/>
+    <rect x="-10" y="-12" width="20" height="6" fill="url(#rubyRed)" stroke="#3A0008" stroke-width="1"/>
+  </g>
+
+  <!-- The text itself — gold foil with soft drop shadow. -->
+  <text x="400" y="270"
+        font-family="Cinzel, 'Trajan Pro', 'Times New Roman', serif"
+        font-size="86"
+        font-weight="700"
+        letter-spacing="14"
+        text-anchor="middle"
+        fill="url(#goldFoil)"
+        filter="url(#softShadow)">CHRIST IS KING</text>
+
+  <!-- Shimmer overlay — a thin white highlight band that sweeps across the letters.
+       The mask confines the highlight to the text shape; the gradient stops animate
+       the band's position by translating the band horizontally. The animation uses
+       SMIL so it works as a static SVG (no JS, no CSS keyframes needed for inline
+       display). 6-second cycle, gentle pace. -->
+  <g mask="url(#textMask)">
+    <rect x="-800" y="170" width="800" height="120" fill="url(#shimmerBand)">
+      <animate attributeName="x"
+               from="-800" to="800"
+               dur="6s"
+               repeatCount="indefinite"/>
+    </rect>
+  </g>
+</svg>
