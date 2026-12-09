@@ -59,15 +59,6 @@
       <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
 
-    <!-- Warm-red halo — the glow the page background was giving you, baked
-         into the SVG so the artwork carries its own light. Falls off softly
-         so the page background can stay clean. -->
-    <radialGradient id="warmHalo" cx="50%" cy="40%" r="50%">
-      <stop offset="0%"  stop-color="#C8102E" stop-opacity="0.32"/>
-      <stop offset="60%" stop-color="#5A0008" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-    </radialGradient>
-
     <!-- ===== CROWN =====
 
          Built from primitive shapes that compose into a real silhouette:
@@ -174,10 +165,9 @@
     </g>
   </defs>
 
-  <!-- Warm-red halo behind the artwork. Drawn first so everything else
-       sits on top of it. SVG canvas has NO opaque background, so the
-       page's own background shows through around the halo. -->
-  <rect x="0" y="0" width="900" height="360" fill="url(#warmHalo)"/>
+  <!-- TRANSPARENT CANVAS. No background fill — the page background
+       (and any warm-red glow it provides via CSS) shows through cleanly.
+       Only the crown, the text, and the animated shimmer are drawn. -->
 
   <!-- Crown. -->
   <use href="#crown"/>
