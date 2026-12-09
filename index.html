@@ -149,6 +149,20 @@
       box-shadow: 0 0 30px rgba(255, 215, 0, 0.18);
       outline: none;
     }
+
+    /* Plain (non-clickable) cards: same shape, no hover, slightly dimmer,
+       and cursor stays default so the visitor knows it isn't interactive. */
+    .link-card--plain {
+      cursor: default;
+      opacity: 0.75;
+    }
+    .link-card--plain:hover,
+    .link-card--plain:focus-visible {
+      transform: none;
+      border-color: var(--border);
+      background: linear-gradient(180deg, rgba(255, 215, 0, 0.04) 0%, rgba(255, 215, 0, 0.01) 100%);
+      box-shadow: var(--shadow-glow);
+    }
     .link-card .label {
       font-weight: 500;
       font-size: 15px;
@@ -226,16 +240,24 @@
            <div class="links"></div>`;
         const linksEl = section.querySelector('.links');
         for (const link of cat.links) {
-          const a = document.createElement('a');
-          a.className = 'link-card';
-          a.href = link.url;
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-          a.innerHTML =
-            `<span class="label">${escapeHtml(link.label)}</span>
-             <span class="arrow" aria-hidden="true">→</span>`;
-          if (link.note) a.title = link.note;
-          linksEl.appendChild(a);
+          // An entry with a url renders as a clickable card; one without renders
+          // as a plain label (still on-brand, just not a link).
+          const hasUrl = typeof link.url === 'string' && link.url.length > 0;
+          const el = document.createElement(hasUrl ? 'a' : 'div');
+          if (hasUrl) {
+            el.className = 'link-card';
+            el.href = link.url;
+            el.target = '_blank';
+            el.rel = 'noopener noreferrer';
+            el.innerHTML =
+              `<span class="label">${escapeHtml(link.label)}</span>
+               <span class="arrow" aria-hidden="true">→</span>`;
+          } else {
+            el.className = 'link-card link-card--plain';
+            el.innerHTML = `<span class="label">${escapeHtml(link.label)}</span>`;
+          }
+          if (link.note) el.title = link.note;
+          linksEl.appendChild(el);
         }
         categoriesEl.appendChild(section);
       }

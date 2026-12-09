@@ -29,19 +29,10 @@
           "note": "The main ride platform."
         },
         {
-          "label": "Stay Sovereign LLC",
-          "url": "https://example.com/stay-sovereign-llc",
-          "note": "Placeholder."
+          "label": "Stay Sovereign LLC"
         },
         {
-          "label": "Chauffeur DC LLC",
-          "url": "https://example.com/chauffeur-dc",
-          "note": "Placeholder."
-        },
-        {
-          "label": "Jariti",
-          "url": "https://example.com/jariti",
-          "note": "Placeholder."
+          "label": "Chauffeur DC LLC"
         }
       ]
     },
