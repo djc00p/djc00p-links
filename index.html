@@ -13,9 +13,9 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Deonte Cooper — links">
   <meta property="og:description" content="Custom link hub for @DJC00P23.">
-  <meta property="og:image" content="/assets/christ-is-king-v4.svg">
+  <meta property="og:image" content="/assets/christ-is-king-v5.svg">
 
-  <link rel="icon" href="/assets/christ-is-king-v4.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/christ-is-king-v5.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -51,8 +51,19 @@
       min-height: 100vh;
     }
 
-    /* Page background is intentionally transparent — only the crown and
-       letters of the SVG carry visual weight above the fold. */
+    /* Warm-red back-light behind the hero — stays in the page background
+       so the SVG itself can remain transparent. Tighter, deeper red than
+       before so the glow reads as a single focal halo, not a wash. */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 16%, rgba(200, 16, 46, 0.32) 0%, transparent 38%),
+        radial-gradient(circle at 50% 20%, rgba(255, 215, 0, 0.08) 0%, transparent 32%);
+      pointer-events: none;
+      z-index: 0;
+    }
 
     main {
       position: relative;
@@ -190,7 +201,7 @@
          every browser, even with explicit background:transparent on the
          element. <img> also keeps the SMIL shimmer animation working in
          every modern browser. -->
-    <img class="hero" src="/assets/christ-is-king-v4.svg" alt="CHRIST IS KING">
+    <img class="hero" src="/assets/christ-is-king-v5.svg" alt="CHRIST IS KING">
 
     <div class="profile" id="profile">
       <h1 id="profile-name">Deonte Cooper</h1>
