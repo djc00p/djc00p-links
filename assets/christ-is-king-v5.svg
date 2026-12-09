@@ -16,6 +16,26 @@
       <stop offset="100%" stop-color="#7A5A00"/>
     </linearGradient>
 
+    <!-- Band layering — three gradients that simulate light hitting a
+         recessed channel. The top moulding is brightest (catches the
+         upper-left light). The recessed channel is darkest (in shadow).
+         The bottom moulding is mid (light only barely reaches it). -->
+    <linearGradient id="bandTop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"  stop-color="#FFE27A"/>
+      <stop offset="50%" stop-color="#FFD700"/>
+      <stop offset="100%" stop-color="#B8860B"/>
+    </linearGradient>
+    <linearGradient id="bandChannel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"  stop-color="#5A4400"/>
+      <stop offset="40%" stop-color="#7A5A00"/>
+      <stop offset="100%" stop-color="#9A6E00"/>
+    </linearGradient>
+    <linearGradient id="bandBottom" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"  stop-color="#7A5A00"/>
+      <stop offset="50%" stop-color="#9A6E00"/>
+      <stop offset="100%" stop-color="#3A2800"/>
+    </linearGradient>
+
     <!-- Brighter gold for the text. -->
     <linearGradient id="goldFoil" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%"  stop-color="#7A5A00"/>
@@ -75,48 +95,84 @@
          The cross is the same — left highlight, right shadow. -->
 
     <g id="crown">
-      <!-- Band: low arched rectangle. Top edge arches up toward the
-           center to give the crown visual lift. -->
-      <path d="M 290 220
-               Q 290 235 305 235
-               L 595 235
-               Q 610 235 610 220
-               L 610 195
-               Q 610 188 605 188
-               L 295 188
-               Q 290 188 290 195 Z"
-            fill="url(#goldCrown)" stroke="#5A4400" stroke-width="1.5"/>
+      <!-- BAND — three architectural layers, slimmer (30px tall) so the
+           crown reads as a thin architectural element rather than a heavy
+           slab.
 
-      <!-- Inner band shadow line at the bottom (defines the base). -->
-      <path d="M 300 230 L 600 230" stroke="#5A4400" stroke-width="1" opacity="0.7" fill="none"/>
+           Stack:
+             bottom moulding:   6px (shadow rim)
+             channel:          18px (recessed, where gems sit)
+             top moulding:      6px (highlight rim)
+           Total band: y 205–235. -->
 
-      <!-- A single thin top highlight on the band, near the arch peak —
-         sells the gold-metal feel. -->
-      <path d="M 380 192 Q 450 189 520 192"
-            stroke="#FFE27A" stroke-width="1.2" opacity="0.85" fill="none"/>
+      <!-- Bottom moulding. -->
+      <path d="M 290 232
+               Q 290 235 293 235
+               L 607 235
+               Q 610 235 610 232
+               L 610 229
+               Q 610 227 608 227
+               L 292 227
+               Q 290 227 290 229 Z"
+            fill="url(#bandBottom)" stroke="#3A2800" stroke-width="1"/>
 
-      <!-- Four ruby bezelled gems on the band. Bezels are visible: a small
-           dark rect just outside each gem. -->
+      <!-- Middle recessed channel. -->
+      <path d="M 290 227
+               Q 290 227 292 227
+               L 608 227
+               Q 610 227 610 227
+               L 610 209
+               Q 610 207 608 207
+               L 292 207
+               Q 290 207 290 209 Z"
+            fill="url(#bandChannel)" stroke="#3A2800" stroke-width="1"/>
+
+      <!-- Top moulding. -->
+      <path d="M 290 207
+               L 290 204
+               Q 290 199 295 199
+               L 605 199
+               Q 610 199 610 204
+               L 610 207 Z"
+            fill="url(#bandTop)" stroke="#3A2800" stroke-width="1"/>
+
+      <!-- Top moulding highlight stripe (upper-left light). -->
+      <path d="M 305 202 Q 450 199 595 202"
+            stroke="#FFE27A" stroke-width="1.4" opacity="0.85" fill="none"/>
+
+      <!-- Bottom moulding shadow line. -->
+      <path d="M 300 232 L 600 232"
+            stroke="#3A2800" stroke-width="1" opacity="0.8" fill="none"/>
+
+      <!-- Top-moulding / channel separation line (sells the recess). -->
+      <path d="M 295 207 L 605 207"
+            stroke="#5A4400" stroke-width="1" opacity="0.55" fill="none"/>
+
+      <!-- Channel / bottom-moulding separation line. -->
+      <path d="M 295 227 L 605 227"
+            stroke="#5A4400" stroke-width="1" opacity="0.5" fill="none"/>
+
+      <!-- Band gems: now bigger and sit IN the channel with bezels that
+           protrude up into the top moulding. Bezel height (y=205–229)
+           is 24px, channel is 18px deep, so the bezel cuts 6px into
+           the top moulding — the classic architectural layering. -->
       <g id="bandGems">
-        <!-- Bezel rectangles (dark gold) behind each gem. -->
-        <rect x="318" y="200" width="18" height="22" rx="2" fill="#5A4400"/>
-        <rect x="378" y="200" width="18" height="22" rx="2" fill="#5A4400"/>
-        <rect x="504" y="200" width="18" height="22" rx="2" fill="#5A4400"/>
-        <rect x="564" y="200" width="18" height="22" rx="2" fill="#5A4400"/>
-        <!-- Ruby cabochons on top of each bezel. -->
-        <rect x="320" y="202" width="14" height="18" rx="1.5"
+        <rect x="316" y="205" width="22" height="24" rx="2.5" fill="#3A2800"/>
+        <rect x="378" y="205" width="22" height="24" rx="2.5" fill="#3A2800"/>
+        <rect x="500" y="205" width="22" height="24" rx="2.5" fill="#3A2800"/>
+        <rect x="562" y="205" width="22" height="24" rx="2.5" fill="#3A2800"/>
+        <rect x="319" y="207" width="16" height="22" rx="2"
               fill="url(#rubyRed)" stroke="#3A0008" stroke-width="1"/>
-        <rect x="380" y="202" width="14" height="18" rx="1.5"
+        <rect x="381" y="207" width="16" height="22" rx="2"
               fill="url(#rubyRed)" stroke="#3A0008" stroke-width="1"/>
-        <rect x="506" y="202" width="14" height="18" rx="1.5"
+        <rect x="503" y="207" width="16" height="22" rx="2"
               fill="url(#rubyRed)" stroke="#3A0008" stroke-width="1"/>
-        <rect x="566" y="202" width="14" height="18" rx="1.5"
+        <rect x="565" y="207" width="16" height="22" rx="2"
               fill="url(#rubyRed)" stroke="#3A0008" stroke-width="1"/>
-        <!-- Tiny specular highlights on the upper-left of each cabochon. -->
-        <circle cx="324" cy="206" r="1.6" fill="#FFE0EC" opacity="0.85"/>
-        <circle cx="384" cy="206" r="1.6" fill="#FFE0EC" opacity="0.85"/>
-        <circle cx="510" cy="206" r="1.6" fill="#FFE0EC" opacity="0.85"/>
-        <circle cx="570" cy="206" r="1.6" fill="#FFE0EC" opacity="0.85"/>
+        <circle cx="323" cy="211" r="1.8" fill="#FFE0EC" opacity="0.9"/>
+        <circle cx="385" cy="211" r="1.8" fill="#FFE0EC" opacity="0.9"/>
+        <circle cx="507" cy="211" r="1.8" fill="#FFE0EC" opacity="0.9"/>
+        <circle cx="569" cy="211" r="1.8" fill="#FFE0EC" opacity="0.9"/>
       </g>
 
       <!-- Fleuron helper: each fleuron is a slim triangle from the band
@@ -130,23 +186,23 @@
       <!-- Outer-left fleuron: narrow, slightly shorter than inner pair
            (gives the silhouette a subtle inward "lift" toward center). -->
       <g id="fleuronOuterLeft">
-        <path d="M 312 188 L 326 110 L 340 188 Z"
+        <path d="M 312 205 L 326 110 L 340 205 Z"
               fill="url(#goldCrown)" stroke="#5A4400" stroke-width="1.5"/>
         <!-- Left highlight: a thin lighter line just inside the left edge. -->
-        <path d="M 318 188 L 327 110"
+        <path d="M 318 205 L 327 110"
               stroke="#FFE27A" stroke-width="1.3" opacity="0.75" fill="none"/>
         <!-- Right shadow line just inside the right edge. -->
-        <path d="M 339 188 L 327 110"
+        <path d="M 339 205 L 327 110"
               stroke="#5A4400" stroke-width="1" opacity="0.55" fill="none"/>
       </g>
 
       <!-- Inner-left fleuron: tallest of the side fleurons. -->
       <g id="fleuronInnerLeft">
-        <path d="M 360 188 L 386 70 L 412 188 Z"
+        <path d="M 360 205 L 386 70 L 412 205 Z"
               fill="url(#goldCrown)" stroke="#5A4400" stroke-width="1.5"/>
-        <path d="M 367 188 L 386 70"
+        <path d="M 367 205 L 386 70"
               stroke="#FFE27A" stroke-width="1.3" opacity="0.75" fill="none"/>
-        <path d="M 411 188 L 386 70"
+        <path d="M 411 205 L 386 70"
               stroke="#5A4400" stroke-width="1" opacity="0.55" fill="none"/>
         <!-- Small ruby cabochon inset on the lower body. -->
         <circle cx="386" cy="135" r="4"
@@ -156,11 +212,11 @@
 
       <!-- Inner-right fleuron: mirror of inner-left. -->
       <g id="fleuronInnerRight">
-        <path d="M 488 188 L 514 70 L 540 188 Z"
+        <path d="M 488 205 L 514 70 L 540 205 Z"
               fill="url(#goldCrown)" stroke="#5A4400" stroke-width="1.5"/>
-        <path d="M 495 188 L 514 70"
+        <path d="M 495 205 L 514 70"
               stroke="#FFE27A" stroke-width="1.3" opacity="0.75" fill="none"/>
-        <path d="M 539 188 L 514 70"
+        <path d="M 539 205 L 514 70"
               stroke="#5A4400" stroke-width="1" opacity="0.55" fill="none"/>
         <circle cx="514" cy="135" r="4"
                 fill="url(#rubyRed)" stroke="#3A0008" stroke-width="1"/>
@@ -169,11 +225,11 @@
 
       <!-- Outer-right fleuron: mirror of outer-left. -->
       <g id="fleuronOuterRight">
-        <path d="M 560 188 L 574 110 L 588 188 Z"
+        <path d="M 560 205 L 574 110 L 588 205 Z"
               fill="url(#goldCrown)" stroke="#5A4400" stroke-width="1.5"/>
-        <path d="M 566 188 L 574 110"
+        <path d="M 566 205 L 574 110"
               stroke="#FFE27A" stroke-width="1.3" opacity="0.75" fill="none"/>
-        <path d="M 587 188 L 574 110"
+        <path d="M 587 205 L 574 110"
               stroke="#5A4400" stroke-width="1" opacity="0.55" fill="none"/>
       </g>
 
@@ -187,8 +243,8 @@
       <g id="cross">
         <!-- Vertical stem. Slightly tapered (wider at the bottom than at
              the top) so it reads as a structural piece. -->
-        <path d="M 442 188
-                 L 458 188
+        <path d="M 442 205
+                 L 458 205
                  L 454 30
                  L 446 30 Z"
               fill="url(#rubyRed)" stroke="#3A0008" stroke-width="1.5"/>
